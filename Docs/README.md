@@ -1,6 +1,6 @@
 # Software Standards
 
-[Version: 0.1.36](https://github.com/StoicDreams/SoftwareStandards)
+[Version: 0.1.37](https://github.com/StoicDreams/SoftwareStandards)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 
