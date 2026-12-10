@@ -99,12 +99,14 @@ function Build-Worker {
     if (-not (Get-Command wasm-pack -ErrorAction SilentlyContinue)) {
         throw 'The UI tests need webapp/pkg, which is built with wasm-pack. Install it with: cargo install wasm-pack'
     }
-    Push-Location 'webapp'
+    # (Back with Set-Location -LiteralPath: Pop-Location reads [ ] in a folder's name as a wildcard, 2026-12-10)
+    $startedIn = (Get-Location).ProviderPath
+    Set-Location -LiteralPath 'webapp'
     try {
         Invoke-Check 'Build the Rust worker for the UI tests' { wasm-pack build --target web --out-dir pkg }
     }
     finally {
-        Pop-Location
+        Set-Location -LiteralPath $startedIn
     }
 }
 
@@ -114,7 +116,8 @@ function Build-Pages {
     if (-not (Get-Command webapp_post_build -ErrorAction SilentlyContinue)) {
         throw 'Prerendering the pages needs webapp_post_build. Install it with: cargo install webapp_post_build --git https://github.com/StoicDreams/WebUI'
     }
-    Push-Location 'webapp'
+    $startedIn = (Get-Location).ProviderPath
+    Set-Location -LiteralPath 'webapp'
     try {
         $global:LASTEXITCODE = 0
         Write-Host '== Prerender the pages' -ForegroundColor Cyan
@@ -133,7 +136,7 @@ function Build-Pages {
         }
     }
     finally {
-        Pop-Location
+        Set-Location -LiteralPath $startedIn
     }
 }
 
@@ -166,7 +169,8 @@ function Invoke-Tests {
     }
 }
 
-Push-Location (Split-Path $PSScriptRoot -Parent)
+$startedIn = (Get-Location).ProviderPath
+Set-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 try {
     # First, so the build and the tests below use the updated dependencies. It moves Cargo.lock to the newest
     # semver-compatible versions, which picks up security fixes such as the ones Dependabot reports.
@@ -195,5 +199,5 @@ try {
     Write-Host 'Ready to commit.' -ForegroundColor Green
 }
 finally {
-    Pop-Location
+    Set-Location -LiteralPath $startedIn
 }
