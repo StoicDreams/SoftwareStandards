@@ -16,3 +16,5 @@ Understand as well that as an agile developer, you expect data and requirements 
 </webui-sideimage>
 
 <webui-cards card-width="580" theme="info" src="/cards/sow.json"></webui-cards>
+
+<app-task-story topic="problem"></app-task-story>

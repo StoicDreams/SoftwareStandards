@@ -89,6 +89,8 @@ And additionally, don't demand the same standards, workflows, and methodologies 
 
 </webui-sideimage>
 
+<app-task-story></app-task-story>
+
 ## Twelve Tenets of Continuous Agile Software Engineering
 
 <webui-content>

@@ -97,6 +97,8 @@ By using collaborative tools and processes effectively, teams can improve commun
 
 </webui-side-by-side>
 
+<app-task-story topic="collaboration"></app-task-story>
+
 <webui-side-by-side>
 
 ## Conclusion

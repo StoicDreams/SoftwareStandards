@@ -105,6 +105,8 @@ By following these principles, teams can continuously refine their plans through
 
 </webui-side-by-side>
 
+<app-task-story topic="planning"></app-task-story>
+
 <webui-side-by-side>
 
 ## Conclusion

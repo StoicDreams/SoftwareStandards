@@ -85,6 +85,8 @@ By continuously improving their automation processes, teams can increase the eff
 
 </webui-side-by-side>
 
+<app-task-proxy topic="automation"></app-task-proxy>
+
 <webui-side-by-side>
 
 ## Conclusion

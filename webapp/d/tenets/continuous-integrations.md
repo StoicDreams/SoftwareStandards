@@ -71,6 +71,8 @@ Integrating frequently is an essential practice for CASE software development. B
 
 </webui-side-by-side>
 
+<app-task-proxy topic="integrations"></app-task-proxy>
+
 <webui-side-by-side>
 
 ## Conclusion

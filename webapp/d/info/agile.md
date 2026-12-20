@@ -40,3 +40,5 @@ That loop is Research-Prototype-Evaluate-Integrate-Test-Deploy-Validate.
 </webui-sideimage>
 
 <webui-cards card-width="580" src="/cards/agile.json"></webui-cards>
+
+<app-task-story topic="iterations"></app-task-story>

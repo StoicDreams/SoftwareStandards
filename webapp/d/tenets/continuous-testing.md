@@ -73,6 +73,8 @@ In conclusion, continuous testing is a crucial practice for any software develop
 
 </webui-side-by-side>
 
+<app-task-proxy topic="testing"></app-task-proxy>
+
 <webui-side-by-side>
 
 ## Conclusion

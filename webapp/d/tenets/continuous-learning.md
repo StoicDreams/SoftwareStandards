@@ -75,6 +75,8 @@ In summary, fostering a culture of learning is crucial for the growth and succes
 
 </webui-side-by-side>
 
+<app-task-proxy topic="learning"></app-task-proxy>
+
 <webui-side-by-side>
 
 ## Conclusion

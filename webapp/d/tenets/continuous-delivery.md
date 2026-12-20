@@ -65,6 +65,8 @@ Ultimately, the goal of monitoring and measuring is to gain insight into your ap
 
 </webui-side-by-side>
 
+<app-task-story topic="delivery"></app-task-story>
+
 <webui-side-by-side>
 
 ## Conclusion

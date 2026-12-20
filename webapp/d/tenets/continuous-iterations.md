@@ -73,6 +73,8 @@ Ultimately, the ability to adapt quickly is a crucial principle of modern softwa
 
 </webui-side-by-side>
 
+<app-task-story topic="iterations"></app-task-story>
+
 <webui-side-by-side>
 
 ## Conclusion
