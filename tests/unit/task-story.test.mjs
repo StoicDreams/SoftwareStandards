@@ -31,3 +31,21 @@ test('app-task-story changes its message when its topic changes', async ({ page 
     await page.locator('app-task-story').evaluate(el => el.setAttribute('topic', 'delivery'));
     await expect(page.locator('app-task-story')).toContainText('published as a story once every solution and task is Done or Cancelled');
 });
+
+test('app-task-story links to a guide on its topic, and to none without one', async ({ page }) => {
+    await openPage(page, '/');
+    const promo = page.locator('app-task-story');
+    const guide = promo.locator('webui-link', { hasText: 'Guide:' });
+    await expect(promo.locator('webui-link', { hasText: 'Try Task Story' })).toHaveCount(1);
+    await expect(guide).toHaveCount(0);
+    const guides = {
+        planning: 'problem-statement-template', problem: 'problem-statement-template',
+        iterations: 'agile-without-sprints', delivery: 'record-rejected-solutions',
+    };
+    for (const [topic, path] of Object.entries(guides)) {
+        await promo.evaluate((el, value) => el.setAttribute('topic', value), topic);
+        await expect(guide).toHaveAttribute('href', `https://www.taskstory.com/guides/${path}`);
+    }
+    await promo.evaluate(el => el.setAttribute('topic', 'collaboration'));
+    await expect(guide).toHaveCount(0);
+});

@@ -10,6 +10,14 @@
         iterations: 'Each solution moves through small steps, from Planned and In Progress to QA Ready, In Review, and Done, and every item shows the next step with the button that does it.',
         delivery: 'A problem is published as a story once every solution and task is Done or Cancelled, so the team keeps a record of what shipped and what was dropped.',
     };
+    // A Task Story guide on the page's topic, useful without Task Story.
+    const template = { name: 'Problem statement template', path: 'problem-statement-template' };
+    const guides = {
+        planning: template,
+        problem: template,
+        iterations: { name: 'Agile without sprints', path: 'agile-without-sprints' },
+        delivery: { name: 'How to record rejected solutions', path: 'record-rejected-solutions' },
+    };
     webui.define("app-task-story", {
         attr: ['topic'],
         attrChanged() {
@@ -25,6 +33,18 @@
             const message = messages[t.getAttribute('topic')] || messages.default;
             if (t._rendered === message) return;
             t._rendered = message;
+            const guide = guides[t.getAttribute('topic')];
+            const guideLink = guide ? `
+<webui-paper class="pa-2" elevation="10">
+
+<webui-link target="_blank" href="https://www.taskstory.com/guides/${guide.path}" class="theme-info pa-3">
+
+Guide: ${guide.name}
+
+</webui-link>
+
+</webui-paper>
+` : '';
             t.innerHTML = `
 <webui-side-by-side>
 
@@ -63,7 +83,7 @@ How Task Story supports CASE
 </webui-link>
 
 </webui-paper>
-
+${guideLink}
 </webui-flex>
 
 </webui-flex>

@@ -63,6 +63,8 @@ Without rigid deadlines and estimates, developers and teams can contribute subst
 
 This greatly reduces waste by developers and teams not spending time and effort on creating and maintaining estimates and time-boxes. Teams can allocate their resources more efficiently towards delivering customer value in a manner that’s better for productivity and momentum. No cutting corners to get work done by the end of the sprint, no waiting for the next sprint to start the next task.
 
+Task Story's guide to [agile without sprints](https://www.taskstory.com/guides/agile-without-sprints) covers what can take a sprint's place, and when to keep sprints.
+
 </webui-paper>
 
 </webui-side-by-side>
